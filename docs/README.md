@@ -8,6 +8,7 @@ Welcome to the documentation for the Hyper-V Self-Service Portal (SSP). This app
 |----------|-------------|
 | [Architecture](./ARCHITECTURE.md) | System design, components, and data flow |
 | [Development Guide](./DEVELOPMENT.md) | Setup, building, and debugging |
+| [Cursor Setup Guide](./CURSOR_SETUP.md) | IDE configuration and best practices |
 | [API Reference](./API.md) | REST endpoints and usage |
 | [Roadmap](./ROADMAP.md) | Feature roadmap and vision |
 | [Changelog](./CHANGELOG.md) | Version history |

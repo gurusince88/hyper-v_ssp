@@ -1,0 +1,25 @@
+{
+  "files.exclude": {
+    "**/bin": true,
+    "**/obj": true,
+    "**/.vs": true
+  },
+  "search.exclude": {
+    "**/bin": true,
+    "**/obj": true,
+    "**/node_modules": true
+  },
+  "dotnet.defaultSolution": "src/HyperV.SelfService.slnx",
+  "omnisharp.enableRoslynAnalyzers": true,
+  "omnisharp.enableEditorConfigSupport": true,
+  "[razor]": {
+    "editor.defaultFormatter": "ms-dotnettools.csdevkit"
+  },
+  "[csharp]": {
+    "editor.defaultFormatter": "ms-dotnettools.csdevkit",
+    "editor.formatOnSave": true
+  },
+  "files.associations": {
+    "*.razor": "razor"
+  }
+}

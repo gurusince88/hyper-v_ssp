@@ -1,0 +1,39 @@
+# Hyper-V Self-Service Portal Development Rules
+
+## Architecture
+- Follow existing patterns: API (Minimal APIs), Web (Blazor Server), Worker (Hangfire jobs)
+- Use dependency injection for all services
+- Keep PowerShell automation in HyperV.SelfService.Automation module
+
+## Code Style
+- Use C# 12 features where appropriate
+- Follow async/await patterns consistently
+- Use nullable reference types
+- Prefer records for DTOs
+
+## Blazor Components
+- Use @rendermode InteractiveServer for interactive components
+- Keep components focused and reusable
+- Use EditForm with DataAnnotationsValidator for forms
+- Inject services via @inject directive
+
+## API Design
+- Use Minimal API endpoints in Program.cs
+- Return Results.Ok(), Results.NotFound(), etc.
+- Validate inputs before processing
+- Queue background jobs via Hangfire for long operations
+
+## Database
+- Use EF Core with SQLite
+- Store complex objects as JSON in AppDbContext
+- Add migrations for schema changes
+
+## PowerShell
+- All Hyper-V operations go through automation module
+- Functions should accept ComputerName for remote execution
+- Return structured objects (hashtables/PSObjects) for JSON serialization
+
+## Testing
+- Test PowerShell functions manually before integrating
+- Use Swagger UI for API testing
+- Test deployment flow end-to-end

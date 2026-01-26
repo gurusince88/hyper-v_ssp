@@ -29,5 +29,6 @@ Open http://localhost:5174
 See [docs/README.md](docs/README.md) for full documentation:
 - [Architecture](docs/ARCHITECTURE.md)
 - [Development Guide](docs/DEVELOPMENT.md)
+- [Cursor Setup Guide](docs/CURSOR_SETUP.md) - IDE configuration and best practices
 - [API Reference](docs/API.md)
 - [Roadmap](docs/ROADMAP.md)

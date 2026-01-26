@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("HyperV.SelfService.Worker")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e009022ee6bb53696dacc86ec5a030c7a626cf0b")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+73e1d1fa0414bd069b5dd8d8c6e785cdd9851da2")]
 [assembly: System.Reflection.AssemblyProductAttribute("HyperV.SelfService.Worker")]
 [assembly: System.Reflection.AssemblyTitleAttribute("HyperV.SelfService.Worker")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

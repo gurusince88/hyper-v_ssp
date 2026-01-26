@@ -1,0 +1,41 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "API",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build-api",
+      "program": "${workspaceFolder}/src/HyperV.SelfService.Api/bin/Debug/net9.0/HyperV.SelfService.Api.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/src/HyperV.SelfService.Api",
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "console": "internalConsole",
+      "stopAtEntry": false
+    },
+    {
+      "name": "Web",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build-web",
+      "program": "${workspaceFolder}/src/HyperV.SelfService.Web/bin/Debug/net9.0/HyperV.SelfService.Web.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/src/HyperV.SelfService.Web",
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "console": "internalConsole",
+      "stopAtEntry": false
+    }
+  ],
+  "compounds": [
+    {
+      "name": "API + Web",
+      "configurations": ["API", "Web"],
+      "preLaunchTask": "build-all",
+      "stopAll": true
+    }
+  ]
+}
