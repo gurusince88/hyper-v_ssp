@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="HyperV.SelfService.Api/HyperV.SelfService.Api.csproj" />
+  <Project Path="HyperV.SelfService.Shared/HyperV.SelfService.Shared.csproj" />
+  <Project Path="HyperV.SelfService.Web/HyperV.SelfService.Web.csproj" />
+  <Project Path="HyperV.SelfService.Worker/HyperV.SelfService.Worker.csproj" />
+</Solution>

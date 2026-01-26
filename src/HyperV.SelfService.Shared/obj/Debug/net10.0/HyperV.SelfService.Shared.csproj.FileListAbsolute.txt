@@ -1,0 +1,13 @@
+C:\Users\jbrad\dev\hyper-v_ssp\src\HyperV.SelfService.Shared\obj\Debug\net10.0\HyperV.SelfService.Shared.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\jbrad\dev\hyper-v_ssp\src\HyperV.SelfService.Shared\obj\Debug\net10.0\HyperV.SelfService.Shared.AssemblyInfoInputs.cache
+C:\Users\jbrad\dev\hyper-v_ssp\src\HyperV.SelfService.Shared\obj\Debug\net10.0\HyperV.SelfService.Shared.AssemblyInfo.cs
+C:\Users\jbrad\dev\hyper-v_ssp\src\HyperV.SelfService.Shared\obj\Debug\net10.0\HyperV.SelfService.Shared.csproj.CoreCompileInputs.cache
+C:\Users\jbrad\dev\hyper-v_ssp\src\HyperV.SelfService.Shared\obj\Debug\net10.0\HyperV.SelfService.Shared.sourcelink.json
+C:\Users\jbrad\dev\hyper-v_ssp\src\HyperV.SelfService.Shared\bin\Debug\net10.0\HyperV.SelfService.Shared.deps.json
+C:\Users\jbrad\dev\hyper-v_ssp\src\HyperV.SelfService.Shared\bin\Debug\net10.0\HyperV.SelfService.Shared.dll
+C:\Users\jbrad\dev\hyper-v_ssp\src\HyperV.SelfService.Shared\bin\Debug\net10.0\HyperV.SelfService.Shared.pdb
+C:\Users\jbrad\dev\hyper-v_ssp\src\HyperV.SelfService.Shared\obj\Debug\net10.0\HyperV.SelfService.Shared.csproj.AssemblyReference.cache
+C:\Users\jbrad\dev\hyper-v_ssp\src\HyperV.SelfService.Shared\obj\Debug\net10.0\HyperV.SelfService.Shared.dll
+C:\Users\jbrad\dev\hyper-v_ssp\src\HyperV.SelfService.Shared\obj\Debug\net10.0\refint\HyperV.SelfService.Shared.dll
+C:\Users\jbrad\dev\hyper-v_ssp\src\HyperV.SelfService.Shared\obj\Debug\net10.0\HyperV.SelfService.Shared.pdb
+C:\Users\jbrad\dev\hyper-v_ssp\src\HyperV.SelfService.Shared\obj\Debug\net10.0\ref\HyperV.SelfService.Shared.dll

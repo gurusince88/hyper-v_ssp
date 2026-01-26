@@ -1,0 +1,385 @@
+@page "/hosts/{HostId:int}"
+@using HyperV.SelfService.Shared.Models
+@using HyperV.SelfService.Web.Services
+@inject VmService VmService
+@inject NavigationManager Nav
+@rendermode InteractiveServer
+
+<PageTitle>Host Details</PageTitle>
+
+@if (host == null)
+{
+    <div class="d-flex justify-content-center align-items-center" style="height: 300px;">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+}
+else
+{
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-1">
+                    <li class="breadcrumb-item"><a href="/hosts">Hosts</a></li>
+                    <li class="breadcrumb-item active">@host.Name</li>
+                </ol>
+            </nav>
+            <h1 class="mb-0">
+                @host.Name
+                <span class="badge @GetStatusBadge(host.Status) fs-6 ms-2">@host.Status</span>
+            </h1>
+            <small class="text-muted">@host.Hostname</small>
+        </div>
+        <div>
+            <button class="btn btn-primary" @onclick="RunDiscovery" disabled="@isDiscovering">
+                @if (isDiscovering)
+                {
+                    <span class="spinner-border spinner-border-sm me-1"></span>
+                }
+                <i class="bi bi-arrow-clockwise"></i> Discover
+            </button>
+            <a href="/hosts" class="btn btn-outline-secondary ms-2">Back</a>
+        </div>
+    </div>
+
+    @if (resources?.Resources != null)
+    {
+        <!-- Resource Cards -->
+        <div class="row g-4 mb-4">
+            <!-- CPU Card -->
+            <div class="col-md-3">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="bg-primary bg-opacity-10 rounded-circle p-2 me-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="text-primary" viewBox="0 0 16 16">
+                                    <path d="M5 0a.5.5 0 0 1 .5.5V2h1V.5a.5.5 0 0 1 1 0V2h1V.5a.5.5 0 0 1 1 0V2h1V.5a.5.5 0 0 1 1 0V2A2.5 2.5 0 0 1 14 4.5h1.5a.5.5 0 0 1 0 1H14v1h1.5a.5.5 0 0 1 0 1H14v1h1.5a.5.5 0 0 1 0 1H14v1h1.5a.5.5 0 0 1 0 1H14a2.5 2.5 0 0 1-2.5 2.5v1.5a.5.5 0 0 1-1 0V14h-1v1.5a.5.5 0 0 1-1 0V14h-1v1.5a.5.5 0 0 1-1 0V14h-1v1.5a.5.5 0 0 1-1 0V14A2.5 2.5 0 0 1 2 11.5H.5a.5.5 0 0 1 0-1H2v-1H.5a.5.5 0 0 1 0-1H2v-1H.5a.5.5 0 0 1 0-1H2v-1H.5a.5.5 0 0 1 0-1H2A2.5 2.5 0 0 1 4.5 2V.5A.5.5 0 0 1 5 0zm-.5 3A1.5 1.5 0 0 0 3 4.5v7A1.5 1.5 0 0 0 4.5 13h7a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 11.5 3h-7z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h6 class="card-subtitle text-muted mb-0">Processors</h6>
+                                <h3 class="mb-0">@resources.Resources.LogicalProcessors</h3>
+                            </div>
+                        </div>
+                        <small class="text-muted text-truncate d-block" title="@resources.Resources.ProcessorName">
+                            @TruncateText(resources.Resources.ProcessorName, 35)
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Memory Card -->
+            <div class="col-md-3">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="bg-success bg-opacity-10 rounded-circle p-2 me-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="text-success" viewBox="0 0 16 16">
+                                    <path d="M1 3a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h4.586a1 1 0 0 0 .707-.293l.353-.353a.5.5 0 0 1 .708 0l.353.353a1 1 0 0 0 .707.293H15a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1H1zm.5 1h3a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-4a.5.5 0 0 1 .5-.5zm5 0h3a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-4a.5.5 0 0 1 .5-.5zm5 0h3a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-4a.5.5 0 0 1 .5-.5z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h6 class="card-subtitle text-muted mb-0">Memory</h6>
+                                <h3 class="mb-0">@FormatBytes(resources.Resources.TotalMemoryBytes)</h3>
+                            </div>
+                        </div>
+                        @{ var memPercent = GetMemoryUsagePercent(); }
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar @GetProgressColor(memPercent)" style="width: @memPercent%"></div>
+                        </div>
+                        <small class="text-muted">@FormatBytes(resources.Resources.AvailableMemoryBytes) available</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VMs Card -->
+            <div class="col-md-3">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="bg-info bg-opacity-10 rounded-circle p-2 me-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="text-info" viewBox="0 0 16 16">
+                                    <path d="M0 1.5A1.5 1.5 0 0 1 1.5 0h13A1.5 1.5 0 0 1 16 1.5v13a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 14.5v-13zM1.5 1a.5.5 0 0 0-.5.5v13a.5.5 0 0 0 .5.5H5V1H1.5zM14.5 1H6v14h8.5a.5.5 0 0 0 .5-.5v-13a.5.5 0 0 0-.5-.5z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h6 class="card-subtitle text-muted mb-0">Virtual Machines</h6>
+                                <h3 class="mb-0">@resources.Resources.TotalVMCount</h3>
+                            </div>
+                        </div>
+                        <small class="text-success fw-bold">@resources.Resources.RunningVMCount running</small>
+                        <small class="text-muted"> · @(resources.Resources.TotalVMCount - resources.Resources.RunningVMCount) stopped</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OS Card -->
+            <div class="col-md-3">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="bg-warning bg-opacity-10 rounded-circle p-2 me-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="text-warning" viewBox="0 0 16 16">
+                                    <path d="M6.555 1.375 0 2.237v5.45h6.555V1.375zM0 8.313v5.45l6.555.862V8.313H0zm7.278-7.075v6.449H16V.666l-8.722.572zM16 8.313H7.278v6.518L16 14.96V8.313z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h6 class="card-subtitle text-muted mb-0">Operating System</h6>
+                            </div>
+                        </div>
+                        <small class="text-muted">@TruncateText(resources.Resources.OSVersion ?? "Unknown", 40)</small>
+                        <div class="mt-1">
+                            <small class="text-muted">Last scan: @FormatLastDiscovery()</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            <strong>No discovery data available.</strong> Click "Discover" to scan this host.
+        </div>
+    }
+
+    <!-- Storage Section -->
+    @if (volumes.Any())
+    {
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-transparent border-0">
+                <h5 class="mb-0">Storage Volumes</h5>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    @foreach (var vol in volumes)
+                    {
+                        var usedPercent = 100 - (int)((double)vol.FreeBytes / vol.TotalBytes * 100);
+                        <div class="col-md-6 col-lg-3">
+                            <div class="border rounded p-3">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <strong>@vol.Path</strong>
+                                    <span class="badge bg-secondary">@vol.DriveType</span>
+                                </div>
+                                <small class="text-muted d-block mb-2">@(string.IsNullOrEmpty(vol.Label) ? "No label" : vol.Label)</small>
+                                <div class="progress mb-2" style="height: 12px;">
+                                    <div class="progress-bar @GetProgressColor(usedPercent)" style="width: @usedPercent%"></div>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <small>@FormatBytes(vol.FreeBytes) free</small>
+                                    <small class="text-muted">@FormatBytes(vol.TotalBytes) total</small>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Network Switches -->
+    @if (switches.Any())
+    {
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-transparent border-0">
+                <h5 class="mb-0">Virtual Switches</h5>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    @foreach (var sw in switches)
+                    {
+                        <div class="col-md-4">
+                            <div class="border rounded p-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-primary bg-opacity-10 rounded p-2 me-3">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="text-primary" viewBox="0 0 16 16">
+                                            <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.5h14V4a1 1 0 0 0-1-1H2zm13 2.5H1V12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V5.5zM2 6h3a.5.5 0 0 1 0 1H2a.5.5 0 0 1 0-1zm0 2h3a.5.5 0 0 1 0 1H2a.5.5 0 0 1 0-1z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <strong>@sw.Name</strong>
+                                        <div class="text-muted small">@sw.SwitchType</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Discovered VMs -->
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-transparent border-0 d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Discovered Virtual Machines</h5>
+            <span class="badge bg-secondary">@discoveredVms.Count VMs</span>
+        </div>
+        <div class="card-body p-0">
+            @if (discoveredVms.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Name</th>
+                                <th>State</th>
+                                <th>vCPU</th>
+                                <th>Memory</th>
+                                <th>IP Address</th>
+                                <th>Managed</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var vm in discoveredVms)
+                            {
+                                <tr>
+                                    <td>
+                                        <strong>@vm.Name</strong>
+                                    </td>
+                                    <td>
+                                        <span class="badge @GetVmStateBadge(vm.State)">@vm.State</span>
+                                    </td>
+                                    <td>@vm.CPUCount</td>
+                                    <td>@FormatBytes(vm.MemoryAssignedBytes)</td>
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(vm.IPAddresses))
+                                        {
+                                            <code class="small">@vm.IPAddresses.Split(',').FirstOrDefault()</code>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">—</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (vm.IsManagedByPortal)
+                                        {
+                                            <span class="badge bg-primary">Portal</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">External</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="text-center text-muted py-5">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M0 1.5A1.5 1.5 0 0 1 1.5 0h13A1.5 1.5 0 0 1 16 1.5v13a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 14.5v-13zM1.5 1a.5.5 0 0 0-.5.5v13a.5.5 0 0 0 .5.5H5V1H1.5zM14.5 1H6v14h8.5a.5.5 0 0 0 .5-.5v-13a.5.5 0 0 0-.5-.5z"/>
+                    </svg>
+                    <p class="mt-3 mb-0">No virtual machines found on this host</p>
+                </div>
+            }
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public int HostId { get; set; }
+
+    private HyperVHost? host;
+    private HostResourcesDto? resources;
+    private List<VirtualSwitch> switches = new();
+    private List<StorageVolume> volumes = new();
+    private List<DiscoveredVM> discoveredVms = new();
+    private bool isDiscovering = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadData();
+    }
+
+    private async Task LoadData()
+    {
+        host = await VmService.GetHostAsync(HostId);
+        if (host == null) return;
+
+        resources = await VmService.GetHostResourcesAsync(HostId);
+        switches = await VmService.GetHostSwitchesAsync(HostId);
+        volumes = await VmService.GetHostVolumesAsync(HostId);
+        discoveredVms = await VmService.GetHostDiscoveredVmsAsync(HostId);
+    }
+
+    private async Task RunDiscovery()
+    {
+        isDiscovering = true;
+        StateHasChanged();
+
+        await VmService.DiscoverHostAsync(HostId);
+        
+        // Wait for discovery to complete
+        await Task.Delay(8000);
+        
+        await LoadData();
+        isDiscovering = false;
+    }
+
+    private string GetStatusBadge(string status) => status switch
+    {
+        "Online" => "bg-success",
+        "Offline" => "bg-danger",
+        "Error" => "bg-warning",
+        _ => "bg-secondary"
+    };
+
+    private string GetVmStateBadge(string state) => state switch
+    {
+        "Running" => "bg-success",
+        "Off" => "bg-secondary",
+        "Paused" => "bg-warning",
+        "Saved" => "bg-info",
+        _ => "bg-secondary"
+    };
+
+    private string GetProgressColor(int percent) => percent switch
+    {
+        > 90 => "bg-danger",
+        > 75 => "bg-warning",
+        _ => "bg-success"
+    };
+
+    private int GetMemoryUsagePercent()
+    {
+        if (resources?.Resources == null) return 0;
+        var used = resources.Resources.TotalMemoryBytes - resources.Resources.AvailableMemoryBytes;
+        return (int)((double)used / resources.Resources.TotalMemoryBytes * 100);
+    }
+
+    private string FormatBytes(long bytes)
+    {
+        string[] sizes = { "B", "KB", "MB", "GB", "TB" };
+        double len = bytes;
+        int order = 0;
+        while (len >= 1024 && order < sizes.Length - 1)
+        {
+            order++;
+            len /= 1024;
+        }
+        return $"{len:0.##} {sizes[order]}";
+    }
+
+    private string TruncateText(string text, int maxLength)
+    {
+        if (string.IsNullOrEmpty(text) || text.Length <= maxLength) return text;
+        return text[..(maxLength - 3)] + "...";
+    }
+
+    private string FormatLastDiscovery()
+    {
+        if (resources?.LastDiscoveryAt == null) return "Never";
+        var diff = DateTime.UtcNow - resources.LastDiscoveryAt.Value;
+        if (diff.TotalMinutes < 1) return "Just now";
+        if (diff.TotalHours < 1) return $"{(int)diff.TotalMinutes}m ago";
+        if (diff.TotalDays < 1) return $"{(int)diff.TotalHours}h ago";
+        return resources.LastDiscoveryAt.Value.ToLocalTime().ToString("g");
+    }
+}

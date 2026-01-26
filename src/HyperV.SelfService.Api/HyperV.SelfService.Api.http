@@ -1,0 +1,6 @@
+@HyperV.SelfService.Api_HostAddress = http://localhost:5245
+
+GET {{HyperV.SelfService.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

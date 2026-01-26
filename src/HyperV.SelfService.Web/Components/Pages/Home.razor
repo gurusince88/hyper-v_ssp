@@ -1,0 +1,77 @@
+﻿@page "/"
+@using HyperV.SelfService.Shared.Models
+@using HyperV.SelfService.Web.Services
+@inject VmService VmService
+@inject NavigationManager Nav
+@rendermode InteractiveServer
+
+<PageTitle>Dashboard</PageTitle>
+
+<h1>My Lab VMs</h1>
+
+<div class="mb-3">
+    <a href="/deploy" class="btn btn-primary">New VM</a>
+    <button class="btn btn-secondary" @onclick="LoadVms">Refresh</button>
+</div>
+
+@if (vms == null)
+{
+    <p><em>Loading...</em></p>
+}
+else if (!vms.Any())
+{
+    <p>No VMs found. Create one!</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var vm in vms)
+            {
+                <tr>
+                    <td>@vm.Id</td>
+                    <td>@vm.Name</td>
+                    <td>
+                        <span class="badge @GetBadgeClass(vm.Status)">@vm.Status</span>
+                    </td>
+                    <td>@vm.CreatedAt.ToLocalTime()</td>
+                    <td>
+                        <button class="btn btn-sm btn-danger" disabled>Delete</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private List<LabVm>? vms;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadVms();
+    }
+
+    private async Task LoadVms()
+    {
+        vms = await VmService.GetVmsAsync();
+    }
+
+    private string GetBadgeClass(string status) => status switch
+    {
+        "Provisioning" => "bg-warning",
+        "Active" => "bg-success",
+        "Failed" => "bg-danger",
+        "Unknown" => "bg-secondary",
+        _ => "bg-info"
+    };
+}
